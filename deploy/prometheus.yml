@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'gateway'
+    static_configs:
+      - targets: ['gateway:8080']
+    metrics_path: /actuator/prometheus
+  - job_name: 'orchestrator'
+    static_configs:
+      - targets: ['orchestrator:8080']
+    metrics_path: /actuator/prometheus
+  - job_name: 'worker-classifier'
+    static_configs:
+      - targets: ['worker-classifier:8080']
+    metrics_path: /actuator/prometheus
+  - job_name: 'worker-summarizer'
+    static_configs:
+      - targets: ['worker-summarizer:8080']
+    metrics_path: /actuator/prometheus
+

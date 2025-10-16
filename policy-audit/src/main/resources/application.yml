@@ -1,0 +1,27 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: policy-audit
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mesh
+    username: mesh
+    password: mesh
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+policy:
+  file: classpath:policy/policy.yaml
+
+

@@ -1,0 +1,51 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Mutation {
+  submitTask(input: SubmitTaskInput!): SubmitTaskResult!
+  cancelTask(id: ID!): Boolean!
+}
+
+type Query {
+  task(id: ID!): Task!
+  tasks(status: [TaskStatus!], limit: Int = 20, after: String): TaskConnection!
+}
+
+input SubmitTaskInput {
+  idempotencyKey: String!
+  taskType: String!
+  payload: String!
+}
+
+type SubmitTaskResult {
+  id: ID!
+  correlationId: String!
+  status: TaskStatus!
+}
+
+type TaskConnection {
+  nodes: [Task!]!
+  pageInfo: PageInfo!
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+enum TaskStatus { PENDING RUNNING COMPLETE FAILED TIMEOUT }
+
+type Task {
+  id: ID!
+  status: TaskStatus!
+  createdAt: String!
+  updatedAt: String!
+  correlationId: String!
+  progress: Int
+  results: String
+  auditRefs: [String!]
+}
+
+

@@ -1,0 +1,13 @@
+rules:
+  - id: submit-allow-dev
+    action: submit
+    effect: allow
+    when:
+      scope: "task.submit"
+  - id: read-allow-dev
+    action: read
+    effect: allow
+    when:
+      scope: "task.read"
+
+

@@ -1,0 +1,23 @@
+syntax = "proto3";
+package barnabus.agent;
+
+option java_multiple_files = true;
+option java_package = "com.barnabus.mesh.proto";
+option java_outer_classname = "AgentProto";
+
+message AgentCommand {
+  string taskId = 1;
+  string correlationId = 2;
+  string type = 3;
+  string payload = 4;
+}
+
+message AgentResult {
+  string taskId = 1;
+  bool partial = 2;
+  bool done = 3;
+  string error = 4;
+  string payload = 5;
+}
+
+
